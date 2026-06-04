@@ -1,0 +1,157 @@
+.map-container {
+  height: 40vh;
+  position: relative;
+  overflow: hidden;
+  background: #e8f4f8;
+}
+
+.simulated-map {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-image: 
+    linear-gradient(#d1e5ec 1px, transparent 1px),
+    linear-gradient(90deg, #d1e5ec 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 200%;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+}
+
+.marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  z-index: 10;
+  
+  ion-icon {
+    font-size: 2rem;
+  }
+}
+
+.current-location {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  ion-icon {
+    color: var(--ion-color-secondary);
+    font-size: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: var(--ion-color-secondary);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+.bakery-marker {
+  ion-icon {
+    color: var(--ion-color-primary);
+  }
+
+  .tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 4px;
+    color: var(--ion-color-dark);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 4px;
+      border-style: solid;
+      border-color: white transparent transparent transparent;
+    }
+  }
+}
+
+.bakeries-list {
+  padding: 0 1rem 1rem 1rem;
+  background: var(--ion-color-light);
+  min-height: 60vh;
+  border-radius: 24px 24px 0 0;
+  margin-top: -20px;
+  position: relative;
+  z-index: 20;
+
+  ion-list-header {
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+}
+
+.bakery-card {
+  margin: 0 0 12px 0;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(134, 73, 18, 0.05);
+
+  ion-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    
+    img {
+      border-radius: 12px;
+    }
+  }
+
+  h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.05rem;
+  }
+
+  .dot {
+    margin: 0 4px;
+    color: var(--ion-color-medium);
+  }
+
+  .text-muted {
+    color: var(--ion-color-medium);
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

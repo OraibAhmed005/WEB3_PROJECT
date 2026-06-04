@@ -1,0 +1,33 @@
+ion-row {
+    margin-top: 0.6vh;
+  div.container {
+    width: 100%;
+    height: 15vh;
+    swiper-container {
+      swiper-slide {
+        height: 14vh;
+        ion-col {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 8px;
+          border-radius: 12px;
+          transition: background-color 0.2s ease;
+          
+          &.selected {
+            background-color: var(--ion-color-primary-tint);
+            color: white;
+            p {
+              color: white;
+            }
+          }
+          
+          p {
+            margin: 0;
+            margin-top: 5px;
+          }
+        }
+      }
+    }
+  }
+}

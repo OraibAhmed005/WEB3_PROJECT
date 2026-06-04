@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Wishlist</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if(wishlistItems().length === 0) {
+  <div class="empty-state">
+    <ion-icon name="heart-outline"></ion-icon>
+    <h2>Your Wishlist is Empty</h2>
+    <p>Save your favorite treats here for later!</p>
+    <ion-button shape="round" routerLink="/tabs/home">Explore Products</ion-button>
+  </div>
+  } @else {
+  <div class="product-grid">
+    <ion-row>
+      @for(product of wishlistItems(); track product.id) {
+      <ion-col size="6">
+        <ion-card class="product-card" [routerLink]="['/tabs/products', product.id]">
+          <div class="image-wrapper">
+            <ion-img [src]="product.image"></ion-img>
+            <ion-button
+              class="wishlist-btn"
+              fill="clear"
+              color="danger"
+              (click)="removeFromWishlist($event, product.id)"
+            >
+              <ion-icon slot="icon-only" name="heart"></ion-icon>
+            </ion-button>
+            <div class="rating-badge">
+              <ion-icon name="star" color="warning"></ion-icon>
+              {{ product.rating }}
+            </div>
+          </div>
+          <ion-card-content>
+            <div class="header-row">
+              <h3 class="text-weight-500">{{ product.name }}</h3>
+              <ion-icon
+                [name]="product.type === 'veg' ? 'leaf' : 'restaurant'"
+                [color]="product.type === 'veg' ? 'success' : 'danger'"
+                class="type-icon"
+              ></ion-icon>
+            </div>
+            <div class="price-row">
+              <ion-text color="primary" class="large text-weight-500">
+                {{ currency }}{{ product.default_price }}
+              </ion-text>
+              @if(product.cut_price) {
+              <ion-text color="medium" class="cut-price small">
+                <del>{{ currency }}{{ product.cut_price }}</del>
+              </ion-text>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      }
+    </ion-row>
+  </div>
+  }
+</ion-content>

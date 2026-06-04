@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Explore Bakeries</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="map-container">
+    <!-- Simulated Map using CSS/SVG -->
+    <div class="simulated-map">
+      <div class="map-background"></div>
+      
+      <!-- Current Location Marker -->
+      <div class="marker current-location">
+        <div class="pulse"></div>
+        <ion-icon name="radio-button-on"></ion-icon>
+      </div>
+
+      <!-- Bakery Markers -->
+      @for(seller of sellers; track seller.id) {
+        <div class="marker bakery-marker" [style.top]="getRandomPos() + '%'" [style.left]="getRandomPos() + '%'">
+          <ion-icon name="location"></ion-icon>
+          <div class="tooltip">{{ seller.name }}</div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="bakeries-list">
+    <ion-list-header class="large text-weight-500">Nearby Bakeries</ion-list-header>
+    
+    @for(seller of sellers; track seller.id) {
+    <ion-card class="bakery-card">
+      <ion-item lines="none">
+        <ion-avatar slot="start">
+          <img [src]="seller.image" />
+        </ion-avatar>
+        <ion-label>
+          <ion-text color="dark">
+            <h3 class="text-weight-500">{{ seller.name }}</h3>
+          </ion-text>
+          <p class="small">
+            <ion-icon name="star" color="warning"></ion-icon> 4.8 
+            <span class="dot">•</span> {{ getRandomDistance() }} km away
+          </p>
+          <p class="small text-muted">{{ seller.address }}</p>
+        </ion-label>
+        <ion-button slot="end" fill="clear" routerLink="/tabs/home">
+          <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-card>
+    }
+  </div>
+</ion-content>

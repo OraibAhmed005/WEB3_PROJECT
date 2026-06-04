@@ -1,0 +1,107 @@
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  background: var(--ion-color-primary);
+  color: white;
+  border-radius: 0 0 24px 24px;
+  
+  ion-avatar {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 12px;
+    border: 3px solid white;
+  }
+  
+  h2 {
+    margin: 0 0 4px 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  
+  p {
+    margin: 0;
+    opacity: 0.9;
+  }
+}
+
+.profile-list {
+  padding: 1rem;
+  background: transparent;
+  
+  .info-item {
+    --background: white;
+    --border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    
+    ion-icon {
+      margin-right: 16px;
+    }
+    
+    h3 {
+      font-size: 0.85rem;
+      color: var(--ion-color-medium);
+      margin-bottom: 4px;
+    }
+    
+    p {
+      font-size: 1rem;
+      color: var(--ion-color-dark);
+      margin: 0;
+    }
+  }
+}
+
+.empty-orders {
+  text-align: center;
+  padding: 2rem;
+  color: var(--ion-color-medium);
+  
+  ion-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+}
+
+.orders-list {
+  padding: 0 1rem;
+}
+
+.order-card {
+  margin: 0 0 16px 0;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(134, 73, 18, 0.08);
+  
+  ion-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+  
+  .order-items {
+    padding: 8px 0;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+    margin-bottom: 12px;
+    
+    p {
+      margin: 4px 0;
+      color: var(--ion-color-dark);
+      font-size: 0.95rem;
+    }
+  }
+  
+  .order-footer {
+    align-items: center;
+    
+    ion-button {
+      margin: 0;
+    }
+  }
+}
+
+.settings-list {
+  padding: 1rem 0;
+}

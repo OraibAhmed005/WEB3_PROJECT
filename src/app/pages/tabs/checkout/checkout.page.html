@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button mode="md" defaultHref="/tabs/cart"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Checkout</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if(orderPlaced()) {
+  <div class="success-state">
+    <ion-icon name="checkmark-circle" color="success"></ion-icon>
+    <h2>Order Placed Successfully!</h2>
+    <p>Your order is confirmed and will be processed shortly.</p>
+    <ion-button expand="block" shape="round" routerLink="/tabs/home" (click)="resetCheckout()">
+      Continue Shopping
+    </ion-button>
+  </div>
+  } @else {
+  <div class="checkout-container">
+    <ion-list-header class="large text-weight-500">Delivery Address</ion-list-header>
+    <ion-card class="input-card">
+      <ion-item lines="none">
+        <ion-icon slot="start" name="location-outline" color="medium"></ion-icon>
+        <ion-textarea
+          placeholder="Enter your full delivery address..."
+          [autoGrow]="true"
+          rows="2"
+          [(ngModel)]="address"
+        ></ion-textarea>
+      </ion-item>
+    </ion-card>
+
+    <ion-list-header class="large text-weight-500 ion-margin-top">Payment Method</ion-list-header>
+    <ion-list class="payment-list" lines="none">
+      <ion-radio-group [(ngModel)]="paymentMethod">
+        <ion-item class="payment-item">
+          <ion-icon slot="start" name="cash-outline" color="success"></ion-icon>
+          <ion-label>Cash on Delivery</ion-label>
+          <ion-radio slot="end" value="cod"></ion-radio>
+        </ion-item>
+        <ion-item class="payment-item">
+          <ion-icon slot="start" name="card-outline" color="primary"></ion-icon>
+          <ion-label>Credit/Debit Card</ion-label>
+          <ion-radio slot="end" value="card"></ion-radio>
+        </ion-item>
+      </ion-radio-group>
+    </ion-list>
+
+    <ion-list-header class="large text-weight-500 ion-margin-top">Order Total</ion-list-header>
+    <ion-card class="total-card">
+      <ion-item lines="none">
+        <ion-label>Amount to Pay</ion-label>
+        <ion-text slot="end" class="xlarge" color="primary">
+          <strong>{{ currency }}{{ cartService.totalPrice().toFixed(2) }}</strong>
+        </ion-text>
+      </ion-item>
+    </ion-card>
+  </div>
+  }
+</ion-content>
+
+@if(!orderPlaced()) {
+<ion-footer>
+  <ion-toolbar>
+    <ion-button
+      expand="block"
+      shape="round"
+      size="large"
+      [strong]="true"
+      mode="ios"
+      (click)="placeOrder()"
+      [disabled]="!address || cartService.items().length === 0"
+    >
+      <ion-icon slot="start" name="bag-check-outline"></ion-icon>
+      Place Order
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>
+}

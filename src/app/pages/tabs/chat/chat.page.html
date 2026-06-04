@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Support Chat</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content #chatContent class="ion-padding">
+  <div class="chat-container">
+    @for(msg of chatService.messages(); track msg.id) {
+    <div class="message-wrapper" [class.user]="msg.sender === 'user'" [class.bakery]="msg.sender === 'bakery'">
+      @if(msg.sender === 'bakery') {
+      <ion-avatar class="avatar">
+        <img src="assets/imgs/cook.jpg" />
+      </ion-avatar>
+      }
+      
+      <div class="message-bubble">
+        <p>{{ msg.text }}</p>
+        <span class="timestamp">{{ msg.timestamp | date:'shortTime' }}</span>
+      </div>
+    </div>
+    }
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="chat-input-toolbar">
+    <ion-item lines="none" class="input-item">
+      <ion-input
+        placeholder="Type a message..."
+        [(ngModel)]="newMessage"
+        (keyup.enter)="sendMessage()"
+      ></ion-input>
+      <ion-button slot="end" fill="clear" (click)="sendMessage()" [disabled]="!newMessage.trim()">
+        <ion-icon name="send" color="primary"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-toolbar>
+</ion-footer>

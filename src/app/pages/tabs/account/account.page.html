@@ -1,0 +1,93 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>My Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="profile-header">
+    <ion-avatar>
+      <!-- If you don't have a user image, you can use an icon or placeholder -->
+      <img src="https://ui-avatars.com/api/?name=John+Doe&background=random" />
+    </ion-avatar>
+    <h2>{{ userProfile.name }}</h2>
+    <p>{{ userProfile.email }}</p>
+  </div>
+
+  <ion-list class="profile-list" lines="none">
+    <ion-item class="info-item">
+      <ion-icon slot="start" name="person-outline" color="primary"></ion-icon>
+      <ion-label>
+        <h3>Personal Details</h3>
+        <p>{{ userProfile.phone }}</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear">Edit</ion-button>
+    </ion-item>
+    
+    <ion-item class="info-item">
+      <ion-icon slot="start" name="location-outline" color="primary"></ion-icon>
+      <ion-label>
+        <h3>Delivery Address</h3>
+        <p class="ion-text-wrap">{{ userProfile.address }}</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear">Edit</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-list-header class="large text-weight-500 ion-margin-top">My Orders</ion-list-header>
+  
+  @if(orderService.orders().length === 0) {
+    <div class="empty-orders">
+      <ion-icon name="receipt-outline"></ion-icon>
+      <p>No orders placed yet.</p>
+    </div>
+  } @else {
+    <div class="orders-list">
+      @for(order of orderService.orders(); track order.id) {
+        <ion-card class="order-card">
+          <ion-item lines="none">
+            <ion-label>
+              <h3 class="text-weight-500">Order {{ order.id }}</h3>
+              <p>{{ order.createdAt | date:'mediumDate' }}</p>
+            </ion-label>
+            <ion-badge slot="end" [color]="orderService.getStatusColor(order.status)">
+              {{ orderService.getStatusLabel(order.status) }}
+            </ion-badge>
+          </ion-item>
+          
+          <ion-card-content>
+            <div class="order-items">
+              @for(item of order.items; track item.product.id) {
+                <p>{{ item.quantity }}x {{ item.product.name }} ({{ item.selectedVariety.quantity }}{{ item.selectedVariety.unit }})</p>
+              }
+            </div>
+            
+            <ion-row class="order-footer">
+              <ion-col size="6">
+                <ion-text color="medium" class="small">Total Amount</ion-text>
+                <div class="large text-weight-500" color="dark">{{ currency }}{{ order.totalPrice.toFixed(2) }}</div>
+              </ion-col>
+              <ion-col size="6" class="ion-text-end">
+                <ion-button fill="clear" size="small">
+                  View Details <ion-icon slot="end" name="chevron-forward-outline"></ion-icon>
+                </ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
+
+  <ion-list class="settings-list" lines="full">
+    <ion-list-header class="large text-weight-500">Settings</ion-list-header>
+    <ion-item button>
+      <ion-icon slot="start" name="settings-outline" color="medium"></ion-icon>
+      <ion-label>App Settings</ion-label>
+    </ion-item>
+    <ion-item button lines="none">
+      <ion-icon slot="start" name="log-out-outline" color="danger"></ion-icon>
+      <ion-label color="danger">Logout</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
